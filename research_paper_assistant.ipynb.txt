@@ -1,0 +1,202 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "import random\n",
+        "\n",
+        "templates = {\"abstract\": [\"This paper presents {title}, a study on {domain}.\", \"The objective of this study is to {objective}.\"], \"introduction\": [\"{domain} has gained significant attention in recent years.\", \"This research aims to {objective}.\"], \"methodology\": [\"The methodology consists of {methodology_steps}.\", \"A systematic approach was adopted, including {methodology_steps}.\"], \"results\": [\"The results show that {findings}.\"]}\n",
+        "\n",
+        "data = {\"title\": \"AI in Healthcare\", \"domain\": \"healthcare AI\", \"objective\": \"explore AI applications\", \"methodology_steps\": \"data collection, preprocessing, model training\", \"findings\": \"AI outperforms traditional methods\"}\n",
+        "\n",
+        "generate = lambda section, d: random.choice(templates[section]).format(**d)\n",
+        "\n",
+        "print(\"\\n\\n\".join(s.upper() + \"\\n\" + generate(s, data) for s in templates))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dogRv7nw6Drg",
+        "outputId": "ea3b2c71-1b23-47fd-b24a-541eb2c03e90"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ABSTRACT\n",
+            "The objective of this study is to explore AI applications.\n",
+            "\n",
+            "INTRODUCTION\n",
+            "This research aims to explore AI applications.\n",
+            "\n",
+            "METHODOLOGY\n",
+            "A systematic approach was adopted, including data collection, preprocessing, model training.\n",
+            "\n",
+            "RESULTS\n",
+            "The results show that AI outperforms traditional methods.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ref = {\"author\": \"Smith, J.\", \"year\": \"2023\", \"title\": \"AI in Healthcare\", \"journal\": \"Journal of AI Research\", \"volume\": \"12\", \"pages\": \"45-60\"}\n",
+        "\n",
+        "apa = lambda r: f\"{r['author']} ({r['year']}). {r['title']}. {r['journal']}, {r['volume']}, {r['pages']}.\"\n",
+        "mla = lambda r: f\"{r['author']} \\\"{r['title']}.\\\" {r['journal']}, vol. {r['volume']}, {r['year']}, pp. {r['pages']}.\"\n",
+        "ieee = lambda r: f\"{r['author']}, \\\"{r['title']},\\\" {r['journal']}, vol. {r['volume']}, pp. {r['pages']}, {r['year']}.\"\n",
+        "\n",
+        "print(\"APA:\", apa(ref))\n",
+        "print(\"MLA:\", mla(ref))\n",
+        "print(\"IEEE:\", ieee(ref))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "o8I5N_jk6f0W",
+        "outputId": "4bc05616-2f16-4d3a-d370-5e2d47a828cb"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "APA: Smith, J. (2023). AI in Healthcare. Journal of AI Research, 12, 45-60.\n",
+            "MLA: Smith, J. \"AI in Healthcare.\" Journal of AI Research, vol. 12, 2023, pp. 45-60.\n",
+            "IEEE: Smith, J., \"AI in Healthcare,\" Journal of AI Research, vol. 12, pp. 45-60, 2023.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "refs = [{\"author\": \"Smith, J.\", \"year\": \"2023\", \"title\": \"AI in Healthcare\", \"journal\": \"Journal of AI Research\", \"volume\": \"12\", \"pages\": \"45-60\"}, {\"author\": \"Rao, K.\", \"year\": \"2021\", \"title\": \"Deep Learning for Diagnosis\", \"journal\": \"IEEE Transactions on Medical AI\", \"volume\": \"8\", \"pages\": \"101-115\"}, {\"author\": \"Khan, A.\", \"year\": \"2022\", \"title\": \"NLP in Clinical Notes\", \"journal\": \"Health Informatics Journal\", \"volume\": \"5\", \"pages\": \"22-31\"}]\n",
+        "styles = {\"apa\": lambda r: f\"{r['author']} ({r['year']}). {r['title']}. {r['journal']}, {r['volume']}, {r['pages']}.\", \"mla\": lambda r: f\"{r['author']} \\\"{r['title']}.\\\" {r['journal']}, vol. {r['volume']}, {r['year']}, pp. {r['pages']}.\", \"ieee\": lambda r: f\"{r['author']}, \\\"{r['title']},\\\" {r['journal']}, vol. {r['volume']}, pp. {r['pages']}, {r['year']}.\"}\n",
+        "make_refs = lambda style: \"\\n\".join(f\"[{i+1}] \" + styles[style](r) for i, r in enumerate(sorted(refs, key=lambda x: x[\"author\"])))\n",
+        "conclusion = \"In conclusion, this study on {title} shows that {findings}. Future work may extend {domain} research with larger datasets.\"\n",
+        "paper = \"TITLE: \" + data[\"title\"] + \"\\n\\n\" + \"\\n\\n\".join(s.upper() + \"\\n\" + generate(s, data) for s in templates) + \"\\n\\nCONCLUSION\\n\" + conclusion.format(**data) + \"\\n\\nREFERENCES (APA)\\n\" + make_refs(\"apa\")\n",
+        "print(paper)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "nZWHoDTD767l",
+        "outputId": "4ea5cfe3-8c34-4114-f3f1-2b61a3b407f6"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "TITLE: AI in Healthcare\n",
+            "\n",
+            "ABSTRACT\n",
+            "This paper presents AI in Healthcare, a study on healthcare AI.\n",
+            "\n",
+            "INTRODUCTION\n",
+            "This research aims to explore AI applications.\n",
+            "\n",
+            "METHODOLOGY\n",
+            "The methodology consists of data collection, preprocessing, model training.\n",
+            "\n",
+            "RESULTS\n",
+            "The results show that AI outperforms traditional methods.\n",
+            "\n",
+            "CONCLUSION\n",
+            "In conclusion, this study on AI in Healthcare shows that AI outperforms traditional methods. Future work may extend healthcare AI research with larger datasets.\n",
+            "\n",
+            "REFERENCES (APA)\n",
+            "[1] Khan, A. (2022). NLP in Clinical Notes. Health Informatics Journal, 5, 22-31.\n",
+            "[2] Rao, K. (2021). Deep Learning for Diagnosis. IEEE Transactions on Medical AI, 8, 101-115.\n",
+            "[3] Smith, J. (2023). AI in Healthcare. Journal of AI Research, 12, 45-60.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "words = paper.split()\n",
+        "sections_found = sum(1 for s in [\"ABSTRACT\", \"INTRODUCTION\", \"METHODOLOGY\", \"RESULTS\", \"CONCLUSION\", \"REFERENCES\"] if s in paper)\n",
+        "score = round((sections_found / 6) * 60 + min(len(words) / 150, 1) * 20 + min(paper.count(\"[\") / 3, 1) * 20)\n",
+        "print(\"Total words:\", len(words))\n",
+        "print(\"Sections found:\", sections_found, \"/ 6\")\n",
+        "print(\"References count:\", paper.count(\"[\"))\n",
+        "print(\"Quality score:\", score, \"/ 100\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xxmS2Apl8Kfg",
+        "outputId": "4ead3489-b082-4e1b-b546-0321287f6861"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Total words: 111\n",
+            "Sections found: 6 / 6\n",
+            "References count: 3\n",
+            "Quality score: 95 / 100\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!pip install fpdf2 -q\n",
+        "from fpdf import FPDF\n",
+        "pdf = FPDF()\n",
+        "pdf.add_page()\n",
+        "pdf.set_font(\"Helvetica\", size=12)\n",
+        "pdf.multi_cell(0, 8, paper)\n",
+        "pdf.output(\"research_paper.pdf\")\n",
+        "print(\"PDF saved: research_paper.pdf\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "i9xV5TIm8Umf",
+        "outputId": "afbaa564-3f52-4789-d657-d4714acedd17"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "PDF saved: research_paper.pdf\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
